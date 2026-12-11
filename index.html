@@ -1,0 +1,241 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Wildfire & Wildlife Habitat | Northwest Colorado</title>
+
+    <link rel="stylesheet"
+        href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <small>NORTHWEST COLORADO · WEB GIS</small>
+
+        <h1>Wildfire & Wildlife Habitat Overlap</h1>
+
+        <p>
+            Explore historical fire perimeters and mapped elk
+            and mule deer winter ranges · 2020–2026
+        </p>
+    </header>
+
+    <main>
+
+        <aside>
+
+            <!-- Search and Filter Tools -->
+
+            <h2>Explore the Data</h2>
+
+            <label for="year">Fire Discovery Year</label>
+
+            <select id="year">
+                <option value="all">All Years</option>
+            </select>
+
+            <label for="search">Find a Wildfire</label>
+
+            <input id="search"
+                type="search"
+                placeholder="Enter fire name">
+
+            <div id="results"></div>
+
+
+            <!-- Map Layer Controls -->
+
+            <h2>Map Layers</h2>
+
+            <div id="layers"></div>
+
+            <label>
+                <input type="checkbox" id="labels">
+                Show fire names
+            </label>
+
+            <button id="reset">Reset Map Extent</button>
+
+
+            <!-- Map Legend -->
+
+            <h2>Wildfire Year Legend</h2>
+
+            <div id="legend"></div>
+
+            <p>
+                Wildfire colors represent discovery year,
+                not burn severity.
+            </p>
+
+
+            <!-- Dynamic Summary Statistics -->
+
+            <h2>Wildfire & Habitat Statistics</h2>
+
+            <strong id="count">Loading…</strong>
+
+            <div class="summary-stats">
+
+                <div class="summary-item">
+                    <span>Total Wildfire Acreage</span>
+                    <strong id="totalFire">0 acres</strong>
+                </div>
+
+                <div class="summary-item">
+                    <span>Elk Winter Range Overlap</span>
+                    <strong id="totalElk">0 acres</strong>
+                </div>
+
+                <div class="summary-item">
+                    <span>Mule Deer Winter Range Overlap</span>
+                    <strong id="totalDeer">0 acres</strong>
+                </div>
+
+            </div>
+
+            <p>
+                Statistics reflect the selected discovery year
+                or all available years.
+            </p>
+
+            <p id="status" role="status"></p>
+
+
+            <!-- Project Information -->
+
+            <section>
+
+                <h2>About This Map</h2>
+
+                <p>
+                    This interactive web mapping application
+                    explores the spatial relationship between
+                    historical wildfire perimeters and elk and
+                    mule deer winter ranges within the Colorado
+                    Parks and Wildlife Northwest Region.
+                </p>
+
+                <p>
+                    Users can explore wildfire history, identify
+                    individual fires, and evaluate the amount
+                    of mapped winter range that intersects
+                    wildfire perimeters.
+                </p>
+
+
+                <h2>Data Sources</h2>
+
+                <ul>
+                    <li>
+                        National Interagency Fire Center (NIFC) –
+                        WFIGS Interagency Fire Perimeters
+                    </li>
+
+                    <li>
+                        Colorado Parks and Wildlife (CPW) –
+                        Elk Winter Range
+                    </li>
+
+                    <li>
+                        Colorado Parks and Wildlife (CPW) –
+                        Mule Deer Winter Range
+                    </li>
+
+                    <li>
+                        Colorado Parks and Wildlife (CPW) –
+                        Administrative Region Boundaries
+                    </li>
+
+                    <li>
+                        OpenStreetMap – Basemap
+                    </li>
+                </ul>
+
+                <p>
+                    Spatial data processed using ArcGIS Pro
+                    and exported in December 2026.
+                </p>
+
+
+                <h2>Analysis Limitations</h2>
+
+                <p>
+                    All acreage calculations are limited to
+                    the portion of each wildfire within the
+                    CPW Northwest Region.
+                </p>
+
+                <p>
+                    Wildfire acreage represents cumulative
+                    perimeter acreage rather than unique
+                    acres burned. Areas affected by multiple
+                    wildfires may be counted more than once.
+                </p>
+
+                <p>
+                    Habitat overlap represents mapped winter
+                    range within wildfire perimeters and does
+                    not necessarily indicate habitat loss,
+                    habitat quality, or burn severity.
+                </p>
+
+                <p>
+                    Winter range data represents mapped habitat
+                    rather than annual habitat conditions.
+                    Elk and mule deer winter ranges may also
+                    overlap one another.
+                </p>
+
+                <p>
+                    Available wildfire records may not represent
+                    every wildfire that occurred within the
+                    study area.
+                </p>
+
+
+                <h2>Project Information</h2>
+
+                <p>
+                    Developed by Ashley Teal
+                </p>
+
+                <p>
+                    GIST 5300 | Final Web Mapping Project
+                    <br>
+                    University of Wyoming
+                    <br>
+                    December 2026
+                </p>
+
+            </section>
+
+        </aside>
+
+
+        <!-- Interactive Map -->
+
+        <div id="map"
+            aria-label="Interactive wildfire and habitat map">
+        </div>
+
+    </main>
+
+
+    <!-- JavaScript Libraries -->
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js">
+    </script>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>

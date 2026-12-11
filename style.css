@@ -1,0 +1,417 @@
+
+/* ==========================================================
+   WILDFIRE & WILDLIFE HABITAT OVERLAP
+   Ashley Teal | Final Web Mapping Project
+   ========================================================== */
+
+
+/* 1. GLOBAL STYLING */
+
+:root {
+    --forest: #243e32;
+    --green: #387e65;
+    --cream: #f5f4ed;
+    --gold: #b49a32;
+    --rust: #b83d28;
+    --text: #29352e;
+    --border: #d4ddd5;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    height: 100vh;
+    height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    font-family: Arial, Helvetica, sans-serif;
+    color: var(--text);
+    background: var(--cream);
+}
+
+
+/* 2. WEBSITE HEADER */
+
+header {
+    background: var(--forest);
+    color: white;
+    padding: 20px 28px;
+    border-bottom: 4px solid #b49a65;
+    flex-shrink: 0;
+}
+
+header small {
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 3px;
+    color: #c5d6c8;
+}
+
+header h1 {
+    font-size: 28px;
+    margin: 8px 0;
+    letter-spacing: 0.3px;
+}
+
+header p {
+    font-size: 14px;
+    margin: 0;
+    color: #e0e8df;
+}
+
+
+/* 3. MAIN WEBSITE LAYOUT */
+
+main {
+    display: grid;
+    grid-template-columns: 340px minmax(0, 1fr);
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+}
+
+aside {
+    background: var(--cream);
+    padding: 22px;
+    overflow-y: auto;
+    border-right: 1px solid var(--border);
+}
+
+#map {
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+}
+
+
+/* 4. SIDEBAR HEADINGS AND TEXT */
+
+aside h2 {
+    font-size: 16px;
+    color: var(--forest);
+    margin: 24px 0 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+}
+
+aside h2:first-child {
+    margin-top: 0;
+}
+
+aside p,
+aside li {
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+aside ul {
+    padding-left: 18px;
+}
+
+aside label {
+    display: block;
+    font-size: 13px;
+    font-weight: 500;
+    margin: 10px 0 6px;
+}
+
+
+/* 5. SEARCH AND YEAR FILTER */
+
+select,
+input[type="search"] {
+    width: 100%;
+    padding: 10px 12px;
+    font-size: 13px;
+    border: 1px solid #b9c7bd;
+    border-radius: 5px;
+    background: white;
+    color: var(--text);
+    margin-bottom: 10px;
+}
+
+select:focus,
+input[type="search"]:focus {
+    outline: 2px solid var(--green);
+    outline-offset: 1px;
+}
+
+#results {
+    max-height: 180px;
+    overflow-y: auto;
+    font-size: 12px;
+}
+
+#results button {
+    background: white;
+    color: var(--forest);
+    border: 1px solid var(--border);
+    text-align: left;
+    margin: 3px 0;
+}
+
+#results button:hover {
+    background: #e0e9e1;
+}
+
+
+/* 6. MAP LAYER CONTROLS */
+
+#layers {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+#layers label {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin: 0;
+    padding: 8px;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 12px;
+}
+
+#layers label:hover {
+    background: #e7ede6;
+}
+
+input[type="checkbox"] {
+    accent-color: var(--green);
+    cursor: pointer;
+    width: 15px;
+    height: 15px;
+    vertical-align: middle;
+}
+
+
+/* 7. BUTTON STYLING */
+
+button {
+    width: 100%;
+    padding: 10px;
+    border: none;
+    border-radius: 5px;
+    background: var(--forest);
+    color: white;
+    font-size: 13px;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: background 0.2s;
+}
+
+button:hover {
+    background: var(--green);
+}
+
+
+/* 8. WILDFIRE YEAR LEGEND */
+
+#legend {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+}
+
+.legendrow {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+}
+
+.swatch {
+    display: inline-block;
+    width: 18px;
+    height: 13px;
+    border: 1px solid rgba(0, 0, 0, 0.15);
+    border-radius: 2px;
+    flex-shrink: 0;
+}
+
+
+/* 9. DYNAMIC SUMMARY STATISTICS */
+
+#count {
+    display: block;
+    font-size: 13px;
+    color: var(--forest);
+    margin-bottom: 12px;
+}
+
+.summary-stats {
+    display: grid;
+    gap: 10px;
+    margin: 15px 0;
+}
+
+.summary-item {
+    background: white;
+    border: 1px solid var(--border);
+    border-left: 5px solid var(--green);
+    border-radius: 5px;
+    padding: 14px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.04);
+}
+
+.summary-item span {
+    display: block;
+    font-size: 12px;
+    color: #59645d;
+    margin-bottom: 6px;
+}
+
+.summary-item strong {
+    display: block;
+    font-size: 22px;
+    color: var(--forest);
+}
+
+.summary-item:nth-child(1) {
+    border-left-color: var(--rust);
+}
+
+.summary-item:nth-child(2) {
+    border-left-color: var(--green);
+}
+
+.summary-item:nth-child(3) {
+    border-left-color: var(--gold);
+}
+
+
+/* 10. MAP POPUP STYLING */
+
+.leaflet-popup-content-wrapper {
+    border-radius: 8px;
+}
+
+.leaflet-popup-content {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 12px;
+    line-height: 1.5;
+    min-width: 240px;
+}
+
+.leaflet-popup-content h3 {
+    color: var(--forest);
+    font-size: 18px;
+    margin: 0 0 10px;
+}
+
+.leaflet-popup-content hr {
+    border: 0;
+    border-top: 1px solid var(--border);
+    margin: 12px 0;
+}
+
+.stat {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 6px 0;
+    border-bottom: 1px solid #edf0ec;
+}
+
+.stat b {
+    color: var(--forest);
+    white-space: nowrap;
+}
+
+.muted {
+    font-size: 11px;
+    color: #6c756e;
+    line-height: 1.5;
+}
+
+
+/* 11. WILDFIRE MAP LABELS */
+
+.firelabel {
+    background: rgba(255, 255, 255, 0.9);
+    color: #6d241a;
+    font-size: 10px;
+    font-weight: bold;
+    border: none;
+    border-radius: 3px;
+    box-shadow: none;
+    padding: 3px 5px;
+}
+
+
+/* 12. PROJECT INFORMATION */
+
+aside section {
+    margin-top: 24px;
+    padding-top: 5px;
+    border-top: 2px solid #b49a65;
+}
+
+#status {
+    font-size: 11px;
+    color: var(--green);
+    font-style: italic;
+}
+
+
+/* 13. SIDEBAR SCROLLBAR */
+
+aside::-webkit-scrollbar {
+    width: 7px;
+}
+
+aside::-webkit-scrollbar-track {
+    background: var(--cream);
+}
+
+aside::-webkit-scrollbar-thumb {
+    background: #a6b6aa;
+    border-radius: 5px;
+}
+
+
+/* 14. RESPONSIVE MOBILE LAYOUT */
+
+@media (max-width: 768px) {
+
+    header {
+        padding: 15px;
+    }
+
+    header h1 {
+        font-size: 21px;
+    }
+
+    header p {
+        font-size: 12px;
+    }
+
+    main {
+        display: flex;
+        flex-direction: column;
+        overflow-y: auto;
+    }
+
+    #map {
+        order: -1;
+        height: 55vh;
+        flex-shrink: 0;
+    }
+
+    aside {
+        width: 100%;
+        overflow: visible;
+        border-right: none;
+        padding: 18px;
+    }
+
+}
